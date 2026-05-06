@@ -218,7 +218,7 @@ export default class GameScene extends Phaser.Scene {
       this.matchState.maxHp * hSize + (this.matchState.maxHp - 1) * heartGap;
     const separatorY = height / 2;
     const topHeartsY = isMobile
-      ? separatorY - heartGroupH + hSize * 12
+      ? separatorY - heartGroupH + hSize * 7
       : Math.max(74, hSize + 24);
     const bottomHeartsY = isMobile
       ? separatorY + 10
@@ -650,7 +650,7 @@ export default class GameScene extends Phaser.Scene {
       : height - gridH - pad;
     const leftKeys = ["A", "Z", "E", "R"];
     const rightKeys = ["U", "I", "O", "P"];
-    const baseFontPx = Math.round(btnH * 0.44);
+    const baseFontPx = Math.min(22, Math.round(btnH * 0.44));
     const minFontPx = Math.max(12, Math.round(btnH * 0.22));
     const fontSize = `bold ${baseFontPx}px Arial`;
 
