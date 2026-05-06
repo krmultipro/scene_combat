@@ -119,7 +119,6 @@ export default class GameScene extends Phaser.Scene {
         this.backButton.on('pointerdown', () => this.goBack());
 
         this.keys = this.input.keyboard.addKeys({
-            esc: Phaser.Input.Keyboard.KeyCodes.ESC,
             leftA: Phaser.Input.Keyboard.KeyCodes.A,
             leftB: Phaser.Input.Keyboard.KeyCodes.Z,
             leftC: Phaser.Input.Keyboard.KeyCodes.E,
@@ -130,12 +129,7 @@ export default class GameScene extends Phaser.Scene {
             rightD: Phaser.Input.Keyboard.KeyCodes.P
         });
 
-        this.input.keyboard.on('keydown-ESC', () => this.goBack());
         this._registerDesktopAnswerShortcuts();
-        this.escText = this.add.text(0, 0, '[ESC] Retour', {
-            font: '14px Arial',
-            fill: '#aaaaaa'
-        }).setOrigin(1, 0).setScrollFactor(0);
 
         this.timerEvent = this.time.addEvent({
             delay: 1000,
@@ -217,7 +211,6 @@ export default class GameScene extends Phaser.Scene {
         this.timerBarBg.fillRoundedRect(width / 2 - barW / 2 - 2, barY - barH / 2 - 2, barW + 4, barH + 4, r + 1);
         this.timerBarBg.lineStyle(1.5, 0x444477, 1);
         this.timerBarBg.strokeRoundedRect(width / 2 - barW / 2 - 2, barY - barH / 2 - 2, barW + 4, barH + 4, r + 1);
-        this.escText.setPosition(width - 12, isMobile ? height / 2 - 22 : height - 24).setStyle({ font: fs(14, 10, 18) });
 
         const targetCharH = Phaser.Math.Clamp(Math.round((isMobile ? 0.18 : 0.42) * height), 100, 320);
         const leftImg = this.leftFighter.texture.getSourceImage();
