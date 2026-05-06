@@ -282,7 +282,8 @@ export default class GameScene extends Phaser.Scene {
             .setText(isMobile ? '' : 'PC: J1 A/Z/E/R | J2 U/I/O/P');
 
         this.backButton
-            .setPosition(12, isMobile ? height / 2 + 26 : height - 20)
+            .setOrigin(1, 0)
+            .setPosition(width - 12, 12)
             .setStyle({
                 font: `bold ${Phaser.Math.Clamp(Math.round((isMobile ? 18 : 16) * base / 600), isMobile ? 16 : 11, isMobile ? 24 : 20)}px Arial`,
                 padding: { x: isMobile ? 22 : 18, y: isMobile ? 12 : 10 }
