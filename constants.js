@@ -2,7 +2,6 @@ export const API_BASE_URL = "/api";
 
 export const SUBJECT_KEYS = {
   MATH: "math",
-  FRENCH: "fr",
 };
 
 export const MATCH_DEFAULTS = {

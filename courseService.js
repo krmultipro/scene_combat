@@ -22,25 +22,16 @@ const QUESTION_BANK = {
         { q: 'Combien font 100 - 37 ?', choices: ['53', '57', '63', '67'], a: 2 },
         { q: 'Quelle est la racine carree de 49 ?', choices: ['5', '6', '7', '8'], a: 2 },
         { q: 'Si 8 eleves descendent d un bus de 30 eleves, il reste ...', choices: ['18', '20', '22', '24'], a: 2 }
-    ],
-    [SUBJECT_KEYS.FRENCH]: [
-        { q: 'Quel est le pluriel de cheval ?', choices: ['chevals', 'chevaux', 'chevaus', 'chevails'], a: 1 },
-        { q: 'Choisis le verbe correctement conjugue.', choices: ['Nous mange', 'Nous manges', 'Nous mangeons', 'Nous manger'], a: 2 },
-        { q: 'Quel mot est un adjectif ?', choices: ['courir', 'rapidement', 'bleu', 'maison'], a: 2 },
-        { q: 'Quel est le contraire de heureux ?', choices: ['content', 'triste', 'joyeux', 'souriant'], a: 1 },
-        { q: 'Dans "Les enfants jouent", le sujet est :', choices: ['jouent', 'enfants', 'Les enfants', 'les'], a: 2 },
-        { q: 'Quel mot est bien orthographie ?', choices: ['apparament', 'apparement', 'apparemment', 'aparament'], a: 2 }
     ]
 };
 
-export function getQuestionsBySubject(subject) {
-    const key = subject === SUBJECT_KEYS.FRENCH ? SUBJECT_KEYS.FRENCH : SUBJECT_KEYS.MATH;
-    return QUESTION_BANK[key].map((question) => ({
+export function getQuestionsBySubject() {
+    return QUESTION_BANK[SUBJECT_KEYS.MATH].map((question) => ({
         ...question,
         choices: [...question.choices]
     }));
 }
 
-export function loadQuestions(subject) {
-    return getQuestionsBySubject(subject);
+export function loadQuestions() {
+    return getQuestionsBySubject();
 }

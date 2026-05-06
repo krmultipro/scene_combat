@@ -31,7 +31,7 @@ export default class GameScene extends Phaser.Scene {
     create() {
         const { width, height } = this.scale;
 
-        this.questions = loadQuestions(this.subject);
+        this.questions = loadQuestions();
         this.matchState = createMatchState({
             maxHp: this.maxHp,
             timePerQuestion: this.timePerQuestion,
@@ -512,7 +512,7 @@ export default class GameScene extends Phaser.Scene {
         const bottomGridTop = isMobile ? height - gridH - height * 0.05 : height - gridH - pad;
         const leftKeys = ['A', 'Z', 'E', 'R'];
         const rightKeys = ['U', 'I', 'O', 'P'];
-        const baseFontPx = Math.round(btnH * (this.subject === 'fr' ? 0.33 : 0.44));
+        const baseFontPx = Math.round(btnH * 0.44);
         const minFontPx = Math.max(12, Math.round(btnH * 0.22));
         const fontSize = `bold ${baseFontPx}px Arial`;
 
