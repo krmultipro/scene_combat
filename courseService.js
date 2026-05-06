@@ -1,4 +1,4 @@
-import { SUBJECT_KEYS } from '../../utils/constants.js';
+import { SUBJECT_KEYS } from './constants.js';
 
 const QUESTION_BANK = {
     [SUBJECT_KEYS.MATH]: [

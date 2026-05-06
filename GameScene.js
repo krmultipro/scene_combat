@@ -1,4 +1,4 @@
-import { loadQuestions } from '../modules/course/courseService.js';
+import { loadQuestions } from './courseService.js';
 import {
     createMatchState,
     getFeedbackText,
@@ -10,8 +10,8 @@ import {
     startRound,
     submitAnswer,
     tick
-} from '../modules/match/matchLogic.js';
-import { MATCH_DEFAULTS } from '../utils/constants.js';
+} from './matchLogic.js';
+import { MATCH_DEFAULTS } from './constants.js';
 
 export default class GameScene extends Phaser.Scene {
     constructor() {
@@ -25,7 +25,7 @@ export default class GameScene extends Phaser.Scene {
         this.p2char = (data && data.p2char) ? data.p2char : 'girl';
         this.subject = (data && data.subject) ? data.subject : 'math';
         this.previousScene = (data && data.previousScene) ? data.previousScene : 'CharacterSelectScene';
-        this.characterSelectPreviousScene = (data && data.characterSelectPreviousScene) ? data.characterSelectPreviousScene : 'MenuScene';
+        this.characterSelectPreviousScene = (data && data.characterSelectPreviousScene) ? data.characterSelectPreviousScene : 'CharacterSelectScene';
     }
 
     create() {

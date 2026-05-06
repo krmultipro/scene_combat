@@ -5,7 +5,7 @@ export default class CharacterSelectScene extends Phaser.Scene {
 
     init(data) {
         this.subject = (data && data.subject) ? data.subject : 'math';
-        this.previousScene = (data && data.previousScene) ? data.previousScene : 'MenuScene';
+        this.previousScene = (data && data.previousScene) ? data.previousScene : 'CharacterSelectScene';
     }
 
     create() {

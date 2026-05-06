@@ -6,15 +6,15 @@ export default class PreloadScene extends Phaser.Scene {
     preload() {
         this._createProgressBar();
 
-        this.load.image('p1boy',  'assets/joueur1/garcon bleu transparent.png');
-        this.load.image('p1girl', 'assets/joueur1/fille bleu transparent.png');
-        this.load.image('p2boy',  'assets/joueur2/garcon rouge transparent.png');
-        this.load.image('p2girl', 'assets/joueur2/fille rouge transparent.png');
-        this.load.image('sceneBg', 'assets/scene_background/scene_background 2.png');
+        this.load.image('p1boy',  'joueur1/garcon bleu transparent.png');
+        this.load.image('p1girl', 'joueur1/fille bleu transparent.png');
+        this.load.image('p2boy',  'joueur2/garcon rouge transparent.png');
+        this.load.image('p2girl', 'joueur2/fille rouge transparent.png');
+        this.load.image('sceneBg', 'scene_background/scene_background 2.png');
     }
 
     create() {
-        this.scene.start('MenuScene');
+        this.scene.start('CharacterSelectScene');
     }
 
     _createProgressBar() {
