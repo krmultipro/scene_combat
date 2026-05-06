@@ -6,5 +6,5 @@ export const SUBJECT_KEYS = {
 
 export const MATCH_DEFAULTS = {
   MAX_HP: 6,
-  TIME_PER_QUESTION: 30,
+  TIME_PER_QUESTION: 12,
 };
