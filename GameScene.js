@@ -428,7 +428,7 @@ export default class GameScene extends Phaser.Scene {
                     return;
                 }
 
-                const changed = submitAnswer(this.matchState, side, answerIndex);
+                const changed = submitAnswer(this.matchState, side, answerIndex, this.time.now);
                 if (changed) {
                     this._checkBothAnswered();
                 }
@@ -569,7 +569,7 @@ export default class GameScene extends Phaser.Scene {
                 ? width / 2 - sideW / 2 + pad + col * (btnW + pad) + btnW / 2
                 : pad + col * (btnW + pad) + btnW / 2;
             const btn1 = makeBtn(cx1, cy1, 0x1a3d7a, 0x2a5db0, 0x56ccf2, leftKeys[i], () => {
-                const changed = submitAnswer(this.matchState, 'left', i);
+                const changed = submitAnswer(this.matchState, 'left', i, this.time.now);
                 if (changed) {
                     this._checkBothAnswered();
                 }
@@ -583,7 +583,7 @@ export default class GameScene extends Phaser.Scene {
                 ? width / 2 - sideW / 2 + pad + col * (btnW + pad) + btnW / 2
                 : width - pad - (cols - 1 - col) * (btnW + pad) - btnW / 2;
             const btn2 = makeBtn(cx2, cy2, 0x7a1a1a, 0xb02a2a, 0xff7675, rightKeys[i], () => {
-                const changed = submitAnswer(this.matchState, 'right', i);
+                const changed = submitAnswer(this.matchState, 'right', i, this.time.now);
                 if (changed) {
                     this._checkBothAnswered();
                 }

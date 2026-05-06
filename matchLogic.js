@@ -9,6 +9,8 @@ export function createMatchState({ maxHp, timePerQuestion, questions }) {
         roundLocked: false,
         leftAnswer: null,
         rightAnswer: null,
+        leftAnsweredAt: null,
+        rightAnsweredAt: null,
         currentQuestion: null,
         feedbackParts: [],
         winner: null
@@ -20,23 +22,27 @@ export function startRound(state, randomPicker = Math.random) {
     state.timeLeft = state.timePerQuestion;
     state.leftAnswer = null;
     state.rightAnswer = null;
+    state.leftAnsweredAt = null;
+    state.rightAnsweredAt = null;
     state.feedbackParts = [];
     state.currentQuestion = pickRandomQuestion(state.questions, randomPicker);
     return state;
 }
 
-export function submitAnswer(state, side, answerIndex) {
+export function submitAnswer(state, side, answerIndex, answeredAt = Date.now()) {
     if (state.roundLocked) {
         return false;
     }
 
     if (side === 'left' && state.leftAnswer === null) {
         state.leftAnswer = answerIndex;
+        state.leftAnsweredAt = answeredAt;
         return true;
     }
 
     if (side === 'right' && state.rightAnswer === null) {
         state.rightAnswer = answerIndex;
+        state.rightAnsweredAt = answeredAt;
         return true;
     }
 
@@ -70,13 +76,37 @@ export function resolveRound(state) {
 
     const leftCorrect = state.leftAnswer === state.currentQuestion.a;
     const rightCorrect = state.rightAnswer === state.currentQuestion.a;
+    let leftTookDamage = false;
+    let rightTookDamage = false;
 
-    if (state.leftAnswer !== null && leftCorrect) {
-        state.rightHp = Math.max(0, state.rightHp - 1);
-    }
+    if (leftCorrect && rightCorrect) {
+        if (state.leftAnsweredAt !== null && state.rightAnsweredAt !== null) {
+            if (state.leftAnsweredAt < state.rightAnsweredAt) {
+                state.rightHp = Math.max(0, state.rightHp - 1);
+                rightTookDamage = true;
+                state.feedbackParts.push('Joueur bleu plus rapide');
+            } else if (state.rightAnsweredAt < state.leftAnsweredAt) {
+                state.leftHp = Math.max(0, state.leftHp - 1);
+                leftTookDamage = true;
+                state.feedbackParts.push('Joueur rouge plus rapide');
+            } else {
+                state.leftHp = Math.max(0, state.leftHp - 1);
+                state.rightHp = Math.max(0, state.rightHp - 1);
+                leftTookDamage = true;
+                rightTookDamage = true;
+                state.feedbackParts.push('Egalite parfaite');
+            }
+        }
+    } else {
+        if (state.leftAnswer !== null && leftCorrect) {
+            state.rightHp = Math.max(0, state.rightHp - 1);
+            rightTookDamage = true;
+        }
 
-    if (state.rightAnswer !== null && rightCorrect) {
-        state.leftHp = Math.max(0, state.leftHp - 1);
+        if (state.rightAnswer !== null && rightCorrect) {
+            state.leftHp = Math.max(0, state.leftHp - 1);
+            leftTookDamage = true;
+        }
     }
 
     if (state.leftHp <= 0 || state.rightHp <= 0) {
@@ -86,8 +116,8 @@ export function resolveRound(state) {
     return {
         resolved: true,
         gameOver: isGameOver(state),
-        leftTookDamage: rightCorrect,
-        rightTookDamage: leftCorrect,
+        leftTookDamage,
+        rightTookDamage,
         feedbackText: getFeedbackText(state)
     };
 }
